@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary palette - Bold, saturated colors */
+  --color-primary: #FF6B35;
+  --color-secondary: #004E98;
+  --color-accent: #FFED00;
+  --color-success: #00F5A0;
+  --color-warning: #FF0054;
+  --color-error: #FF0000;
+
+  /* Neutrals - High contrast */
+  --color-bg-primary: #FFFEF0;
+  --color-bg-secondary: #F5F5F5;
+  --color-bg-terminal: #1A1A2E;
+  --color-text-primary: #0D0D0D;
+  --color-text-inverse: #FFFFFF;
+
+  /* Borders */
+  --border-thin: 2px solid #0D0D0D;
+  --border-medium: 3px solid #0D0D0D;
+  --border-thick: 4px solid #0D0D0D;
+
+  /* Shadows - Hard offset, no blur */
+  --shadow-sm: 2px 2px 0px #0D0D0D;
+  --shadow-md: 4px 4px 0px #0D0D0D;
+  --shadow-lg: 6px 6px 0px #0D0D0D;
+
+  /* Typography */
+  --font-heading: 'Space Mono', 'JetBrains Mono', monospace;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-text-primary);
+  border: 2px solid var(--color-bg-secondary);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Electron drag region for titlebar */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* xterm.js container overrides */
+.xterm {
+  padding: 8px;
+}
+
+.xterm-viewport::-webkit-scrollbar {
+  width: 8px;
+}
+
+.xterm-viewport::-webkit-scrollbar-thumb {
+  background: #4A4A5A;
+  border-radius: 0;
+}
+
+/* Animation utilities */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 107, 53, 0);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
